@@ -45,3 +45,4 @@ The build compiles the DLL, checks the game version, and generates the interface
 - Keep a separate save and leave the mod enabled when continuing a converted campaign.
 - Mods that reorder resources, replace the same focus trees or move the government slots can conflict.
 - For multiplayer, use the same BlitzLink build and share one identical ZIP with all players.
+- You must use my Dot6 Without The Errors mod if you wish to use dot6, the original dot6 mod on steam will not work correctly with some focuses.
