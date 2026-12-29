@@ -38,7 +38,7 @@ Use Python 3 and x64 w64devkit. From the repository root, adjust both paths to y
 python -B build_mod.py --toolchain "C:\w64devkit" --game-dir "D:\Games\Hearts of Iron IV"
 ```
 
-The build compiles the DLL, checks the game version, generates the interface and focus overrides from local game files, and runs the native and script tests. The output is `build\ResourceTrade.zip`. The [BlitzLink SDK header](sdk/blitzlink.hpp) and [its license](sdk/LICENSE) are included. You can build the mod independently of the launcher.
+The build compiles the DLL, checks the game version, and generates the interface and focus overrides from local game files. The output is `build\ResourceTrade.zip`. The [BlitzLink SDK header](sdk/blitzlink.hpp) and [its license](sdk/LICENSE) are included. You can build the mod independently of the launcher.
 
 ## Compatibility
 

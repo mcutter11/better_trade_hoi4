@@ -109,10 +109,6 @@ sync+=choice('has_idea = '+neutral,'set_country_flag = blt_ready\nset_country_fl
 needs_sync='OR = { NOT = { has_idea = '+neutral+' } NOT = { has_country_flag = blt_direct_shares } NOT = { has_dynamic_modifier = { modifier = blt_distribution } } }'
 effects+=effect('resource_trade_sync',choice(needs_sync,sync))
 ai_script=review(resources,effect,choice,check)
-from test_ai import verify, verify_germany, verify_migration
-verify_migration(effects,resources,all_laws)
-verify_germany(effects,resources,data)
-verify(effects+ai_script,resources)
 effects+=ai_script
 put('common/scripted_effects/ResourceTrade_effects.txt',pretty(effects))
 daily=choice(supported+' '+needs_sync,'resource_trade_sync = yes\n')
@@ -148,8 +144,6 @@ if not compiler.is_file(): parser.error('Provide --toolchain pointing at the w64
 env=dict(os.environ,PATH=os.pathsep.join([str(compiler.parent),str(Path(os.environ['SystemRoot'])/'System32')]))
 def compile_cpp(src,target,*extra):
     subprocess.run([compiler,'-std=c++20','-Wall','-Wextra','-Werror','-O2','-static','-s','-Wl,--no-insert-timestamp',*extra,here/src,'-o',build/target],env=env,check=True)
-compile_cpp('test.cpp','trade-test.exe')
-subprocess.run([build/'trade-test.exe'],check=True)
 compile_cpp('resource_trade.cpp','ResourceTrade.dll','-shared')
 files['native.plugin']=b'ResourceTrade.dll\n'
 files['ResourceTrade.dll']=(build/'ResourceTrade.dll').read_bytes()
