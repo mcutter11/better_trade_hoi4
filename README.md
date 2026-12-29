@@ -1,19 +1,19 @@
-# Better Trade for Hearts of Iron IV
+# Better Trade
 
-Set a different export policy for each resource. You can put steel on Free Trade while keeping rubber at home. The in-game panel and ZIP are named **Resource Trade**.
+Set a different export policy for each resource. You can put steel on Free Trade while keeping rubber at home.
 
 ## Requirements
 
-- Hearts of Iron IV for Windows x64, **1.20.2.1 (cd8b)**. The native plugin and focus overrides target this build.
-- [BlitzLink beta](https://github.com/mcutter11/blitzlink/tree/beta) with native ZIP support.
+- Hearts of Iron IV for Windows x64, **1.20.2.1**. The native plugin and focus overrides target this build.
+- [BlitzLink](https://github.com/mcutter11/blitzlink/) with mod support.
 
 ## Install and play
 
-1. Build the ZIP below or get a trusted copy from your multiplayer host.
+1. Build the ZIP below or download a release.
 2. Place **ResourceTrade.zip** in `%LOCALAPPDATA%\BlitzLink\mods`. Leave it zipped. BlitzLink loads native code automatically.
-3. Launch through BlitzLink and open **Politics > Trade Law**. Click a percentage to apply it immediately.
+3. Launch through BlitzLink and open **Politics > Trade Law**.
 
-Each change costs **20 political power**. Opening the panel is free. Oil, aluminium, rubber, tungsten, steel, chromium and coal each contribute one seventh of the national trade bonuses and penalties.
+Each change costs **20 political power**. Oil, aluminum, rubber, tungsten, steel, chromium and coal each contribute one seventh of the national trade bonuses and penalties for balance.
 
 | Policy | Base share available for export |
 | --- | ---: |
@@ -38,10 +38,10 @@ Use Python 3 and x64 w64devkit. From the repository root, adjust both paths to y
 python -B build_mod.py --toolchain "C:\w64devkit" --game-dir "D:\Games\Hearts of Iron IV"
 ```
 
-The build compiles the DLL, checks the game version, and generates the interface and focus overrides from local game files. The output is `build\ResourceTrade.zip`. The [BlitzLink SDK header](sdk/blitzlink.hpp) and [its license](sdk/LICENSE) are included. You can build the mod independently of the launcher.
+The build compiles the DLL, checks the game version, and generates the interface and focus overrides from local game files. The output is `build\ResourceTrade.zip`.
 
 ## Compatibility
 
 - Keep a separate save and leave the mod enabled when continuing a converted campaign.
 - Mods that reorder resources, replace the same focus trees or move the government slots can conflict.
-- For multiplayer, use the same BlitzLink build and share one identical ZIP with all players. Separate builds can produce different fingerprints. Live multiplayer synchronization still needs in-game testing.
+- For multiplayer, use the same BlitzLink build and share one identical ZIP with all players.
