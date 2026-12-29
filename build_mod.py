@@ -35,7 +35,7 @@ assert re.findall(r'^\s*(\w+)\s*=\s*\{',(game/'common/resources/00_resources.txt
 files={}
 def put(path,s):
     assert s.count('{')==s.count('}'),path
-    files['ui/'+path]=(s.strip()+'\n').encode('utf-8-sig' if path.endswith('.yml') else 'utf-8')
+    files['data/'+path]=(s.strip()+'\n').encode('utf-8-sig' if path.endswith('.yml') else 'utf-8')
 def setvar(k,v):return f'set_variable = {{ {k} = {v} }}\n'
 def check(k,v):return f'check_variable = {{ {k} = {v} }}'
 def choice(cond,body):return 'if = { limit = { '+cond+' }\n'+body+'}\n'
@@ -153,8 +153,8 @@ original=bytes.fromhex(''.join(re.findall(r'0x([a-f0-9]{2})',(here/'resource_tra
 assert len(original)==35 and binary[0xd21538-0xc00:0xd2155b-0xc00]==original
 assert 'slot = trade_laws' in (game/'common/idea_tags/00_idea.txt').read_text()
 assert 'politics_tab' in (game/'common/scripted_guis/_documentation.md').read_text()
-assert all((game / Path(name).relative_to('ui').parent).is_dir()
-           for name in files if name.startswith('ui/'))
+assert all((game / Path(name).relative_to('data').parent).is_dir()
+           for name in files if name.startswith('data/'))
 assert 'add_political_power = -20' in effects
 assert not any(name in effects+scripts+localisation for name in ('blt_price','blt_remainder','blt_threshold','blt_quote'))
 assert scripts.count('NOT = { has_political_power < 20 }')==56
@@ -199,6 +199,8 @@ assert 'Trade totals' not in localisation and 'blt_summary' not in effects+scrip
 assert '£resources_to_market_icon  Set' in loc['resource_trade_open']
 from focuses import overrides
 files.update(overrides(game,all_laws))
+assert 'data/descriptor.mod' in files
+assert all(name in ('ResourceTrade.dll','native.plugin') or name.startswith('data/') for name in files)
 with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED) as z:
     for name,blob in files.items():z.writestr(zipfile.ZipInfo(name),blob,compress_type=zipfile.ZIP_DEFLATED)
 print('PASS: cd8b code match, seven resources, neutral slot and direct resource modifiers, 28 choices, fixed 20 PP for player and AI')
